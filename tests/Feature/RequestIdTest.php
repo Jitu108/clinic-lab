@@ -18,15 +18,15 @@ class RequestIdTest extends TestCase
         $this->assertTrue(Str::isUuid($response->headers->get(AssignRequestId::HEADER)));
     }
 
-    public function test_a_requestId_sent_by_called_is_kept(): void
+    public function test_a_request_id_sent_by_called_is_kept(): void
     {
         $this->getJson(route('api.health'), [AssignRequestId::HEADER => '1b-1234'])
-        ->assertHeader(AssignRequestId::HEADER, '1b-1234');
+            ->assertHeader(AssignRequestId::HEADER, '1b-1234');
     }
 
     public function test_404_responses_get_the_header_too(): void
     {
         $this->getJson('members/100', [AssignRequestId::HEADER => 'header-by-jitendra'])
-        ->assertHeader(AssignRequestId::HEADER, 'header-by-jitendra');
+            ->assertHeader(AssignRequestId::HEADER, 'header-by-jitendra');
     }
 }
