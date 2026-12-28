@@ -25,7 +25,7 @@ class MemberRiskScoreTest extends TestCase
         });
 
         $this->getJson(route('members.risk-score', $member))
-        ->assertOk()
-        ->assertJson(['risk_score' => 9.99]);
+            ->assertOk()
+            ->assertJson(['risk_score' => 9.99]);
     }
 }

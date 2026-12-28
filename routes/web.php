@@ -3,7 +3,6 @@
 use App\Http\Controllers\MemberController;
 use App\Http\Controllers\MemberRiskScoreController;
 use Illuminate\Support\Facades\Route;
-use App\Models\Member;
 
 // Route::get('/', function () {
 //     return view('welcome');

@@ -11,9 +11,9 @@ class MemberController extends Controller
 {
     public function show(Member $member): JsonResponse
     {
-        return response()-> json([
+        return response()->json([
             'id' => $member->id,
-            'name' => "{$member->first_name} {$member->last_name}"
+            'name' => "{$member->first_name} {$member->last_name}",
         ]);
     }
 }
