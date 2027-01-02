@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\MemberStatus;
-use Illuminate\Support\Str;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Concerns\HasUuids;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -14,21 +13,22 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Support\Str;
 use Override;
 
 class Member extends Model
 {
     use HasFactory;
-    use SoftDeletes;
     use HasUuids;
+    use SoftDeletes;
 
     protected $fillable = ['mrn', 'first_name', 'last_name', 'dob', 'status', 'meta'];
 
     #[Override]
     protected static function booted()
     {
-        static::creating(function (Member $member):void {
-            $member->uuid ??= (string)Str::uuid();
+        static::creating(function (Member $member): void {
+            $member->uuid ??= (string) Str::uuid();
         });
     }
 
@@ -38,7 +38,7 @@ class Member extends Model
         return [
             'dob' => 'date',
             'status' => MemberStatus::class,
-            'meta' => 'array'
+            'meta' => 'array',
         ];
     }
 

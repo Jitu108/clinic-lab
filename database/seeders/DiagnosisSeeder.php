@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Models\Diagnosis;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DiagnosisSeeder extends Seeder
@@ -20,10 +19,10 @@ class DiagnosisSeeder extends Seeder
         'I50.9' => 'Heart failure, unspecified',
         'Z00.00' => 'Encounter for general adult medical examination without abnormal findings',
     ];
+
     public function run(): void
     {
-        foreach(self::CODES AS $code => $desc)
-        {
+        foreach (self::CODES as $code => $desc) {
             Diagnosis::query()->updateOrCreate(['icd10_code' => $code], ['description' => $desc]);
         }
     }

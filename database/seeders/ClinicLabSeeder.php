@@ -79,35 +79,35 @@ final class ClinicLabSeeder extends Seeder
 
         $diagnoses = Diagnosis::all();
 
-        Tenant::factory()->count(3)->create()->each(function(Tenant $tenant) use ($diagnoses): void {
+        Tenant::factory()->count(3)->create()->each(function (Tenant $tenant) use ($diagnoses): void {
             $providers = Provider::factory()->count(10)->for($tenant)->create();
 
             Member::factory()
                 ->count(100)
                 ->for($tenant)
                 ->create()
-                ->each(function(Member $member) use ($tenant, $providers, $diagnoses): void {
+                ->each(function (Member $member) use ($tenant, $providers, $diagnoses): void {
                     Encounter::factory()
                         ->count(fake()->numberBetween(1, 6))
                         ->for($tenant)
                         ->for($member)
                         ->state(fn (): array => ['provider_id' => $providers->random()->id])
                         ->create()
-                        ->each(function(Encounter $encounter) use ($diagnoses): void {
+                        ->each(function (Encounter $encounter) use ($diagnoses): void {
                             // TODO: attach 1-3 random diagnoses: exactly one with is_primary = true;
                             // with the help of Claude
                             $pivotRows = $diagnoses
                                 ->shuffle()
                                 ->take(fake()->numberBetween(1, 3))
-                                ->mapWithKeys(fn (Diagnosis $diagnosis, int $index): array =>[
-                                    $diagnosis->id => ['is_primary' => $index === 0]
+                                ->mapWithKeys(fn (Diagnosis $diagnosis, int $index): array => [
+                                    $diagnosis->id => ['is_primary' => $index === 0],
                                 ])
                                 ->all();
 
                             $encounter->diagnoses()->attach($pivotRows);
 
                         });
-            });
+                });
 
         });
     }

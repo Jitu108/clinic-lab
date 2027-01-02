@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('diagnoses', function (Blueprint $table): void {
             $table->id();
-            $table->string('icd10_code', 10)-> unique();
+            $table->string('icd10_code', 10)->unique();
             $table->string('description');
             $table->timestamps();
         });

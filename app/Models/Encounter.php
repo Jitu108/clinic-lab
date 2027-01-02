@@ -26,7 +26,7 @@ class Encounter extends Model
     {
         return [
             'service_date' => 'date',
-            'status' => EncounterStatus::class
+            'status' => EncounterStatus::class,
         ];
     }
 
@@ -48,19 +48,19 @@ class Encounter extends Model
     public function diagnoses(): BelongsToMany
     {
         return $this->belongsToMany(Diagnosis::class, 'encounter_diagnoses')
-        ->using(EncounterDiagnosis::class)
-        ->withPivot('is_primary')
-        ->withTimestamps();
+            ->using(EncounterDiagnosis::class)
+            ->withPivot('is_primary')
+            ->withTimestamps();
     }
 
     /** Inclusive on both ends: a visit on the last day of the range counts. */
-    public function scopeForDateRange(Builder $query, CarbonInterface $from, CarbonInterface $to): Builder {
+    public function scopeForDateRange(Builder $query, CarbonInterface $from, CarbonInterface $to): Builder
+    {
 
         // TODO: whereBetween on the table-qualified service_date, using toDateString()
         return $query->whereBetween($query->getModel()->getTable().'.service_date', [
             $from->toDateString(),
-            $to->toDateString()
+            $to->toDateString(),
         ]);
     }
-
 }

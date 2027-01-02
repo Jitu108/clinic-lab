@@ -15,12 +15,11 @@ class Tenant extends Model
 
     protected $fillable = ['name', 'code', 'settings'];
 
-
     #[Override]
     protected function casts()
     {
         return [
-            'settings' => 'array'
+            'settings' => 'array',
         ];
     }
 

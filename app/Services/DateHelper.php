@@ -11,8 +11,7 @@ final class DateHelper
 {
     public static function formatDate(CarbonInterface|string|null $date): ?string
     {
-        if($date === null || $date === '')
-        {
+        if ($date === null || $date === '') {
             return null;
         }
 

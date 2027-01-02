@@ -11,9 +11,6 @@ use Illuminate\Foundation\Testing\DatabaseTransactions;
 use Illuminate\Support\Carbon;
 use Tests\TestCase;
 
-use function PHPUnit\Framework\assertSame;
-use function Termwind\parse;
-
 class EncounterModelTest extends TestCase
 {
     use DatabaseTransactions;
@@ -29,7 +26,7 @@ class EncounterModelTest extends TestCase
         $tenant = Tenant::factory()->create();
         $member = Member::factory()->for($tenant)->create();
 
-        foreach(['2026-01-01', '2026-03-01', '2026-03-31', '2026-04-01'] as $serviceDate){
+        foreach (['2026-01-01', '2026-03-01', '2026-03-31', '2026-04-01'] as $serviceDate) {
             Encounter::factory()->for($tenant)->for($member)->create(['service_date' => $serviceDate]);
         }
 
