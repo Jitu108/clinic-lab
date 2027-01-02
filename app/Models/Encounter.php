@@ -45,7 +45,7 @@ class Encounter extends Model
 
     public function diagnoses(): BelongsToMany
     {
-        return $this->belongsToMany(Diagnosis::class, 'encounter_diganoses')
+        return $this->belongsToMany(Diagnosis::class, 'encounter_diaganoses')
         ->using(EncounterDiagnosis::class)
         ->withPivot('is_primary')
         ->withTimestamps();

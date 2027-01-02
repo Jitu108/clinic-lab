@@ -19,7 +19,7 @@ return new class extends Migration
             $table->boolean('is_primary')->default('false');
             $table->timestamps();
 
-            $table->unique('encounter_id', 'diagnosis_id');
+            $table->unique(['encounter_id', 'diagnosis_id']);
         });
 
         DB::statement('CREATE UNIQUE INDEX encounter_diagnoses_one_primary ON encounter_diagnoses(encounter_id) WHERE is_primary');
@@ -30,7 +30,8 @@ return new class extends Migration
      */
     public function down(): void
     {
-        DB::statement('DROP INDEX CONCURRENTLY IF EXISTS encounter_diagnoses_one_primary');
+        // Removed CONCURRENTLY as claude asked to - PostgreSQL doesn't allow it inside a transaction
+        DB::statement('DROP INDEX IF EXISTS encounter_diagnoses_one_primary');
 
         Schema::dropIfExists('encounter_diagnoses');
     }
