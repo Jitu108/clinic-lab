@@ -11,8 +11,10 @@
             <tr>
                 <td>{{ $member->full_name }}</td>
                 <td>{{ $member->tenant->name }}</td>
-                <td>{{ $member->encounters->count() }}</td>
-                <td>{{ \App\Services\DateHelper::formatDate($member->encounters->max('service_date')) }}</td>
+                {{-- <td>{{ $member->encounters->count() }}</td> --}}
+                {{-- <td>{{ \App\Services\DateHelper::formatDate($member->encounters->max('service_date')) }}</td> --}}
+                <td>{{ $member->encounters_count }}</td>
+                <td>{{ \App\Services\DateHelper::formatDate($member->encounters_max_service_date) }}</td>
             </tr>
         @endforeach
     </tbody>

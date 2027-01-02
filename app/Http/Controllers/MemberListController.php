@@ -11,7 +11,12 @@ class MemberListController extends Controller
 {
     public function __invoke(): View
     {
-        $member = Member::query()->orderBy('last_name')->paginate(50);
+        $member = Member::query()
+            ->with('tenant')
+            ->withCount('encounters')
+            ->withMax('encounters', 'service_date')
+            ->orderBy('last_name')
+            ->paginate(50);
 
         return View('members.index', ['members' => $member]);
     }
