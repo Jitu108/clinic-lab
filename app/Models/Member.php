@@ -46,7 +46,7 @@ class Member extends Model
     #[Override]
     public function uniqueIds()
     {
-        return ['uuids'];
+        return ['uuid'];
     }
 
     public function tenant(): BelongsTo

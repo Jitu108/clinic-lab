@@ -12,6 +12,8 @@ class EncounterDiagnosis extends Pivot
 {
     use HasFactory;
 
+    protected $table = 'encounter_diagnoses';
+
     public function diagnosis(): BelongsTo
     {
         return $this->belongsTo(Diagnosis::class);

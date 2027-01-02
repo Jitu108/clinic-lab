@@ -1,24 +1,20 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Database\Factories;
 
 use App\Models\Diagnosis;
 use Illuminate\Database\Eloquent\Factories\Factory;
+use Override;
 
-/**
- * @extends Factory<Diagnosis>
- */
 class DiagnosisFactory extends Factory
 {
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         return [
-            //
+            'icd10_code' => fake()->unique()->regexify('[A-Z][0-9]{2}\.[0-9]'), // With the help of Claude
+            'description' => fake()->sentence(4)
         ];
     }
 }

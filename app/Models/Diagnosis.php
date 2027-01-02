@@ -16,7 +16,7 @@ class Diagnosis extends Model
 
     public function encounters(): BelongsToMany
     {
-        return $this->belongsToMany(Encounter::class, 'encounter_diaganoses')
-        ->using(EncounterDiagnosis::class);
+        return $this->belongsToMany(Encounter::class, 'encounter_diagnoses')
+            ->using(EncounterDiagnosis::class);
     }
 }
