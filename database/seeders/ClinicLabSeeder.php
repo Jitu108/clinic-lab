@@ -4,6 +4,11 @@ declare(strict_types=1);
 
 namespace Database\Seeders;
 
+use App\Models\Diagnosis;
+use App\Models\Encounter;
+use App\Models\Member;
+use App\Models\Provider;
+use App\Models\Tenant;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
 
@@ -13,6 +18,10 @@ final class ClinicLabSeeder extends Seeder
 
     public function run(): void
     {
+        /*
+
+        // Old seeder code. Left for reference puppose
+
         DB::statement(<<<'SQL'
         INSERT INTO tenants(name, code, settings, created_at, updated_at)
         SELECT 'Tenant ' || n, 'T' || n, '{}', now(), now()
@@ -63,5 +72,43 @@ final class ClinicLabSeeder extends Seeder
 
         // Fresh statistics so the planner sees the real row counts.
         DB::statement('ANALYZE');
+
+        */
+
+        $this->call(DiagnosisSeeder::class);
+
+        $diagnoses = Diagnosis::all();
+
+        Tenant::factory()->count(3)->create()->each(function (Tenant $tenant) use ($diagnoses): void {
+            $providers = Provider::factory()->count(10)->for($tenant)->create();
+
+            Member::factory()
+                ->count(100)
+                ->for($tenant)
+                ->create()
+                ->each(function (Member $member) use ($tenant, $providers, $diagnoses): void {
+                    Encounter::factory()
+                        ->count(fake()->numberBetween(1, 6))
+                        ->for($tenant)
+                        ->for($member)
+                        ->state(fn (): array => ['provider_id' => $providers->random()->id])
+                        ->create()
+                        ->each(function (Encounter $encounter) use ($diagnoses): void {
+                            // TODO: attach 1-3 random diagnoses: exactly one with is_primary = true;
+                            // with the help of Claude
+                            $pivotRows = $diagnoses
+                                ->shuffle()
+                                ->take(fake()->numberBetween(1, 3))
+                                ->mapWithKeys(fn (Diagnosis $diagnosis, int $index): array => [
+                                    $diagnosis->id => ['is_primary' => $index === 0],
+                                ])
+                                ->all();
+
+                            $encounter->diagnoses()->attach($pivotRows);
+
+                        });
+                });
+
+        });
     }
 }
